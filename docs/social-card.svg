@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#162d46"/>
+  <path d="M0 630 280 230 470 460 760 130 1200 630Z" fill="#24435e"/>
+  <path d="m650 280 110-150 135 154-137-65Z" fill="#a9becb"/>
+  <rect x="70" y="110" width="64" height="6" rx="3" fill="#efad78"/>
+  <g font-family="Arial, sans-serif" fill="#ffffff">
+    <text x="70" y="220" font-size="64" font-weight="700">Andrés Duque</text>
+    <text x="70" y="305" font-size="42">Software engineering</text>
+    <text x="70" y="375" font-size="28" fill="#d2e0ea">Thoughtful architecture. Practical solutions.</text>
+    <text x="70" y="540" font-size="24" fill="#d2e0ea">andresduque.github.io</text>
+  </g>
+</svg>

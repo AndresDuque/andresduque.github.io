@@ -2,6 +2,12 @@
 title:  "Hey there! Welcome to my blog."
 date: 2021-01-10T15:04:23Z
 description: "How this website started, a little about my background, and a few things I wanted to write about."
+archived: true
+image:
+  src: /images/pic2.jpeg
+  alt: "Andrés Duque in the mountains"
+  width: 400
+  height: 400
 categories: [welcome]
 tags: [welcome]
 ---
