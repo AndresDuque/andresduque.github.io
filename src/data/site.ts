@@ -1,9 +1,17 @@
 export const site = {
+  url: 'https://andresduque.github.io',
   name: 'Andrés Duque',
-  description: 'Software engineer focused on thoughtful architecture, maintainable software, and solving real-world problems.',
+  description: 'Software engineering projects and practical guides by Andrés Duque: software design, maintainability, developer tools, and real-world problem-solving.',
   email: 'jandreshduque@gmail.com',
   github: 'https://github.com/AndresDuque',
   linkedin: 'https://www.linkedin.com/in/jandresduque',
+};
+
+export const defaultSocialImage = {
+  src: '/images/software-engineering.png',
+  alt: 'Andrés Duque — Software engineering, thoughtful architecture, practical solutions.',
+  width: 1200,
+  height: 630,
 };
 
 export const confly = {

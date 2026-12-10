@@ -10,7 +10,7 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <FeedItem kind="From the blog" date={post.data.date} lang={post.data.lang}>
   <Heading><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
-  <p lang="en">{post.data.description}</p>
+  <p>{post.data.description}</p>
   {post.data.gallery && <a class="feed-photo" href={`/blog/${post.id}/`} aria-label="Read La vie en Suisse">
     <Image src={mountainPhoto} alt="A view from Garde de Bordon in the Swiss Alps" width={800} widths={[400, 800]} sizes="(max-width: 600px) 85vw, 600px" loading="lazy" />
   </a>}

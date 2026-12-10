@@ -176,6 +176,18 @@ p { line-height: 1.8; }
 .gallery a { display: block; }
 .article-footer { border-block-start: 1px solid var(--line); margin-block-start: 32px; padding-block-start: 20px; }
 .article-footer p { font-size: 0.74rem; color: var(--muted); margin-block-end: 10px; }
+.breadcrumbs { margin-block-end: 20px; font-size: 0.75rem; color: var(--muted); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; list-style: none; }
+.breadcrumbs li { display: flex; gap: 10px; }
+.breadcrumbs a, .article-author a, .article-footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.table-of-contents { margin-block: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; }
+.table-of-contents ol, .related-posts ul { padding-inline-start: 20px; }
+.table-of-contents li, .related-posts li { margin-block: 8px; }
+.table-of-contents a, .related-posts a { text-decoration: underline; text-underline-offset: 3px; }
+.related-posts { margin-block-start: 24px; }
+.related-posts h2 { font-size: 1.1rem; }
+.updated-date { color: var(--muted); font-size: 0.75rem; }
+.prose pre { max-inline-size: 100%; overflow-x: auto; padding: 16px; border-radius: 6px; }
 .taxonomy-section { padding-block-end: 25px; scroll-margin-block-start: 20px; }
 .taxonomy-section > h2 { margin-block-end: 20px; font-size: 1.2rem; text-transform: capitalize; }
 .not-found { min-block-size: 65dvh; }

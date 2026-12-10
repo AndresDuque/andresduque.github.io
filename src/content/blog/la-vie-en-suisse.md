@@ -1,7 +1,8 @@
 ---
 title:  "La vie en Suisse!"
 date: 2020-11-25T20:04:23Z
-description: "A personal account, in French, of finding my way to Switzerland and discovering life in the mountains."
+description: "De l’Espagne à la Suisse : mon parcours d’expatrié, la vie à Montreux et la découverte de la randonnée et du snowboard dans les Alpes."
+archived: true
 lang: fr
 gallery: true
 categories: [expat]
