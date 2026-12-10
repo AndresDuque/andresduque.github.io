@@ -11,6 +11,11 @@ let pages = 0;
 let articles = 0;
 for (const file of files.filter((file) => file.endsWith('.html'))) {
   const html = await readFile(resolve(root, file), 'utf8');
+  // Search Console ownership files are plain-text tokens, not site pages.
+  if (/^google[a-f0-9]+\.html$/.test(file)) {
+    assert.equal(html.trim(), `google-site-verification: ${file}`);
+    continue;
+  }
   if (/<meta[^>]+http-equiv="refresh"/i.test(html)) continue;
   const route = '/' + file.replaceAll('\\', '/').replace(/index\.html$/, '');
   const metas = [...html.matchAll(/<meta\b[^>]*>/g)].map(([tag]) =>
