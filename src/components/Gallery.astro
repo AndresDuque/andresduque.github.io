@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import nendaz from '../../public/images/gallery/IMG-8532.jpg';
+import bordon from '../../public/images/gallery/IMG-8877.jpg';
+import hardergrat from '../../public/images/gallery/IMG-9876.jpg';
+import saas from '../../public/images/gallery/IMG-8675.jpg';
+const photos = [
+  { src: nendaz, name: 'Nendaz', original: 'IMG-8532.jpg' },
+  { src: bordon, name: 'Garde de Bordon', original: 'IMG-8877.jpg' },
+  { src: hardergrat, name: 'Hardergrat', original: 'IMG-9876.jpg' },
+  { src: saas, name: 'Saas-Fee, la nuit', original: 'IMG-8675.jpg' },
+];
+---
+<section class="gallery-section" lang="fr">
+  <h2>Quelques photos de mes sorties en Suisse</h2>
+  <p>Sélectionnez une photo pour l’ouvrir en grand.</p>
+  <div class="gallery">
+    {photos.map(({ src, name, original }) => (
+      <figure><a href={`/images/gallery/${original}`}><Image src={src} alt={name} widths={[400, 800]} sizes="(max-width: 600px) 90vw, 40vw" loading="lazy" /></a><figcaption>{name}</figcaption></figure>
+    ))}
+  </div>
+</section>

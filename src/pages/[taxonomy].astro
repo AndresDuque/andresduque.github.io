@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+export function getStaticPaths() {
+  return ['tags', 'categories'].map((taxonomy) => ({ params: { taxonomy } }));
+}
+const taxonomy = Astro.params.taxonomy as 'tags' | 'categories';
+const posts = await getPosts();
+const terms = [...new Set(posts.flatMap((post) => post.data[taxonomy]))].sort();
+const title = taxonomy === 'tags' ? 'Tags' : 'Categories';
+---
+<Base title={title}>
+  <div class="shell">
+    <header class="page-heading"><a class="back-link" href="/blog/">← All writing</a><p class="eyebrow">Explore the archive</p><h1 id="content" tabindex="-1">Browse <span class="serif accent">{title.toLowerCase()}.</span></h1></header>
+    {terms.map((term) => <section class="taxonomy-section" id={term}><h2>{term}</h2><PostList posts={posts.filter((post) => post.data[taxonomy].includes(term))} /></section>)}
+  </div>
+</Base>
