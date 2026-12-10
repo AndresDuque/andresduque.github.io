@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import FeedItem from './FeedItem.astro';
+import Arrow from './Arrow.astro';
+import mountainPhoto from '../../public/images/gallery/IMG-8877.jpg';
+interface Props { post: CollectionEntry<'blog'>; headingLevel?: 2 | 3 }
+const { post, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<FeedItem kind="From the blog" date={post.data.date} lang={post.data.lang}>
+  <Heading><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+  <p lang="en">{post.data.description}</p>
+  {post.data.gallery && <a class="feed-photo" href={`/blog/${post.id}/`} aria-label="Read La vie en Suisse">
+    <Image src={mountainPhoto} alt="A view from Garde de Bordon in the Swiss Alps" width={800} widths={[400, 800]} sizes="(max-width: 600px) 85vw, 600px" loading="lazy" />
+  </a>}
+  <ul class="feed-tags" role="list">{post.data.tags.map((tag) => <li><a href={`/tags/#${tag}`}>#{tag}</a></li>)}</ul>
+  <a class="text-link" slot="actions" href={`/blog/${post.id}/`}>Read the story <Arrow /></a>
+</FeedItem>

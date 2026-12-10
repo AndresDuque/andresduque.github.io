@@ -3,22 +3,19 @@ import { Image } from 'astro:assets';
 import preview from '../assets/confly.png';
 import Arrow from './Arrow.astro';
 import { confly } from '../data/site';
-interface Props { detail?: boolean }
-const { detail = false } = Astro.props;
+import FeedItem from './FeedItem.astro';
+import Icon from './Icon.astro';
 ---
-<article class="project-card">
-  <div class="project-copy">
-    <p class="eyebrow"><span class="status-dot"></span> Open-source developer tool</p>
-    <h2>{confly.name}<span class="accent">.</span></h2>
-    <p>{confly.description}</p>
-    <ul class="chips" role="list">{confly.technologies.map((technology) => <li>{technology}</li>)}</ul>
-    <a class="text-link" href={detail ? confly.repository : '/projects/confly/'}>
-      {detail ? 'Explore on GitHub' : 'Explore the project'} <Arrow diagonal={detail} />
-    </a>
-  </div>
+<FeedItem kind="Project" pinned>
+  <h2><a href="/projects/confly/">{confly.name} <span class="project-title-note">/ merge conflicts, less friction.</span></a></h2>
+  <p>{confly.description}</p>
   <a class="project-preview" href="/projects/confly/" aria-label="View Confly project">
-    <div class="window-bar" aria-hidden="true"><span>● ● ●</span><span>confly / three-pane merge</span><span>↗</span></div>
-    <Image src={preview} alt="Confly in Neovim: current version, editable result, and incoming changes displayed side by side." widths={[600, 1000, 1600]} sizes="(max-width: 800px) 90vw, 60vw" loading="lazy" />
-    <div class="preview-caption"><span>Choose. Compare. Resolve.</span><span>Built for your workflow.</span></div>
+    <Image src={preview} alt="Confly in Neovim: current version, editable result, and incoming changes displayed side by side." width={1000} widths={[400, 700, 1000]} sizes="(max-width: 600px) 85vw, 600px" loading="lazy" />
+    <span class="preview-caption"><Icon name="code" size={15} /> Choose a file. Compare both sides. Build your result.</span>
   </a>
-</article>
+  <ul class="chips" role="list">{confly.technologies.map((technology) => <li>{technology}</li>)}</ul>
+  <Fragment slot="actions">
+    <a class="text-link" href="/projects/confly/">Explore the project <Arrow /></a>
+    <a class="text-link secondary-link" href={confly.repository}><Icon name="github" size={16} /> Source on GitHub</a>
+  </Fragment>
+</FeedItem>

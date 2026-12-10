@@ -74,6 +74,17 @@ workflow in the repository's Actions tab.
 
 ## Design
 
-Self-hosted fonts, semantic navigation that stays visible on mobile, responsive
-images, keyboard focus indicators, a skip link, and reduced-motion support.
-The site renders static HTML and CSS without a client-side framework.
+The original site's mountain-backed profile panel and personal timeline are the
+core of the design. On desktop the profile stays beside the scrolling feed; on
+mobile it becomes a compact photo header with always-visible navigation.
+
+- `src/components/ProfilePanel.astro`: portrait, mountain backdrop, social links,
+  and primary navigation.
+- `src/components/FeedItem.astro`: shared tweet-like card and connected avatar rail.
+- `src/components/FeedTabs.astro`: real links between the timeline, projects, and writing.
+- `src/components/PostItem.astro`: a blog entry in the timeline.
+
+The homepage combines an introduction, the pinned Confly project, and the archived
+posts. Cards offer real project and article links. Self-hosted fonts, optimized
+images, keyboard focus indicators, a skip link, and reduced-motion support keep
+the refresh accessible. The entire site works without client-side JavaScript.

@@ -1,0 +1,19 @@
+---
+const paths = {
+  timeline: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  projects: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  writing: 'm16 3 5 5M4 20l4-1L21 6a2 2 0 0 0-3-3L5 16l-1 4Z',
+  person: 'M20 21v-2a7 7 0 0 0-14 0v2M17 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  github: 'M9 19c-5 1-5-2-7-2m14 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4s-1.2-.4-4.1 1.5a14 14 0 0 0-7.4 0C5.8-.4 4.6 0 4.6 0a5.3 5.3 0 0 0-.1 4A5.7 5.7 0 0 0 3 8c0 5.7 3.5 6.9 6.8 7.3A3.5 3.5 0 0 0 9 18v4',
+  linkedin: 'M4 9v12M4 3v.01M9 21V9h4v2a4 4 0 0 1 8 2v8M13 21v-8',
+  mail: 'M3 5h18v14H3zM3 5l9 7 9-7',
+  location: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  mountain: 'm2 20 7-13 4 7 3-5 6 11H2ZM6.5 12h5M14 13h4',
+  pin: 'm16 3 5 5-4 1-4 4v4l-6-6h4l4-4 1-4ZM7 17l-4 4',
+  rss: 'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M4 20h.01',
+  code: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16',
+};
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
