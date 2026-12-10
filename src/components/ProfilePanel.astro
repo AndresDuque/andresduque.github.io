@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../public/images/pic2.jpeg';
+import mountain from '../../public/images/matterhorn.jpg';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const navigation = [
+  { label: 'Timeline', href: '/', icon: 'timeline' as const },
+  { label: 'Projects', href: '/projects/', icon: 'projects' as const },
+  { label: 'Writing', href: '/blog/', icon: 'writing' as const },
+  { label: 'About me', href: '/about/', icon: 'person' as const },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
+---
+<header class="profile-panel" lang="en">
+  <Image class="profile-landscape" src={mountain} alt="" widths={[800, 1200, 1920]} width={1920} sizes="(max-width: 900px) 150vw, 178dvh" loading="eager" fetchpriority="high" />
+  <div class="profile-shade" aria-hidden="true"></div>
+  <div class="profile-inner">
+    <a class="profile-home" href="/" aria-label="Andrés Duque — home">
+      <Image class="profile-photo" src={portrait} alt="" width={112} height={112} widths={[112, 224]} sizes="112px" loading="eager" />
+      <span class="profile-identity">
+        <span class="profile-name">Andrés Duque<span>.</span></span>
+        <span class="profile-role">Software Engineer</span>
+      </span>
+    </a>
+    <p class="profile-bio">Building useful software.<br /> Always learning along the way.</p>
+    <p class="profile-location"><Icon name="location" size={14} /> Based in Switzerland</p>
+    <nav class="profile-social" aria-label="Social">
+      <a href={site.github} aria-label="GitHub"><Icon name="github" /><span>GitHub</span></a>
+      <a href={site.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /><span>LinkedIn</span></a>
+      <a href={`mailto:${site.email}`} aria-label="Email Andrés"><Icon name="mail" /><span>Email</span></a>
+    </nav>
+    <nav class="profile-navigation" aria-label="Primary">
+      <ul>
+        {navigation.map(({ label, href, icon }) => <li>
+          <a href={href} aria-current={isCurrent(href) ? (path === href ? 'page' : 'location') : undefined}>
+            <Icon name={icon} size={18} /><span>{label}</span><span class="nav-marker" aria-hidden="true">↗</span>
+          </a>
+        </li>)}
+      </ul>
+    </nav>
+    <p class="profile-signoff"><Icon name="mountain" size={18} /> A little code. A little altitude.</p>
+  </div>
+  <p class="landscape-caption">The Matterhorn, Switzerland</p>
+</header>

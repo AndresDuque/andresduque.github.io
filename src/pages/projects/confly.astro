@@ -10,12 +10,12 @@ import { confly } from '../../data/site';
     <header class="page-heading">
       <a class="back-link" href="/projects/">← All projects</a>
       <p class="eyebrow">Developer tooling / Open source</p>
-      <h1 id="content" tabindex="-1">Meet <span class="serif accent">Confly.</span></h1>
+      <h1 id="content" tabindex="-1">Confly<span class="accent">.</span></h1>
       <p>Choose a file. Compare both sides.<br />Build your result in the middle.</p>
       <div class="actions"><a class="button" href={confly.repository}>Explore on GitHub <Arrow diagonal /></a><span class="eyebrow">Lua · Neovim · Git</span></div>
     </header>
     <figure class="project-figure">
-      <Image src={preview} alt="The Confly three-pane merge editor showing the current version on the left, the editable result in the middle, and the incoming version on the right." widths={[600, 1000, 1600]} sizes="90vw" loading="eager" />
+      <Image src={preview} alt="The Confly three-pane merge editor showing the current version on the left, the editable result in the middle, and the incoming version on the right." width={1000} widths={[400, 700, 1000]} sizes="(max-width: 900px) 90vw, 700px" loading="eager" />
       <figcaption>A real capture of Confly running in Neovim, using a demonstration repository.</figcaption>
     </figure>
     <div class="case-study">

@@ -2,11 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
+import FeedTabs from '../../components/FeedTabs.astro';
 const posts = await getPosts();
 ---
 <Base title="Blog" description="Notes from Andrés Duque on learning, life in Switzerland, and the things beyond the code.">
   <div class="shell">
-    <header class="page-heading"><p class="eyebrow">The blog</p><h1 id="content" tabindex="-1">Notes & <span class="serif accent">perspectives.</span></h1><p>A place for what I’m learning, building, and discovering along the way.</p><div class="blog-links"><a href="/tags/">Browse tags</a><a href="/categories/">Browse categories</a><a href="/feed.xml">RSS feed ↗</a></div></header>
-    <section class="writing-section"><h2 class="eyebrow">From the archive</h2><PostList posts={posts} /></section>
+    <header class="feed-heading"><p class="eyebrow">Notes along the way</p><h1 id="content" tabindex="-1">Beyond the code<span class="accent">.</span></h1><p>A few stories about learning, life in Switzerland, and finding my way.</p><div class="blog-links"><a href="/tags/">Browse tags</a><a href="/categories/">Browse categories</a></div></header>
+    <FeedTabs />
+    <PostList posts={posts} />
   </div>
 </Base>

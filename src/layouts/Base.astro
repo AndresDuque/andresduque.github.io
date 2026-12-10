@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import Arrow from '../components/Arrow.astro';
+import ProfilePanel from '../components/ProfilePanel.astro';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
@@ -14,19 +15,13 @@ interface Props {
 const { title, description = site.description, lang = 'en', article = false, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Software Engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Blog', href: '/blog/' },
-];
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content="#162d46" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -44,33 +39,16 @@ const navigation = [
   </head>
   <body>
     <a class="skip-link" href="#content">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
-    <header class="site-header shell" lang="en">
-      <a class="brand" href="/" aria-label="Andrés Duque — home">
-        <span class="brand-mark" aria-hidden="true">ad<span>.</span></span>
-        <span class="brand-name">Andrés Duque</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul>
-          {navigation.map(({ label, href }) => (
-            <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <a class="header-contact" href={`mailto:${site.email}`}>Let’s talk <Arrow diagonal /></a>
-    </header>
-    <main><slot /></main>
-    <footer class="site-footer shell" lang="en">
-      <div>
-        <a class="brand footer-brand" href="/">Andrés Duque<span class="accent">.</span></a>
-        <p>Thoughtful software. Practical solutions.</p>
+    <div class="site-layout">
+      <ProfilePanel />
+      <div class="content-panel">
+        <nav class="content-topline shell" aria-label="Site links" lang="en"><a href="/">A personal corner of the internet</a><a href="/feed.xml" aria-label="Follow the blog via RSS"><Icon name="rss" size={15} /><span>RSS</span></a></nav>
+        <main><slot /></main>
+        <footer class="site-footer shell" lang="en">
+          <p>Thanks for stopping by<span class="accent">.</span></p>
+          <div class="footer-bottom"><span>© {new Date().getFullYear()} Andrés Duque</span><span>Built with Astro · Made personal.</span></div>
+        </footer>
       </div>
-      <nav aria-label="Social">
-        <a href={site.github}>GitHub <Arrow diagonal /></a>
-        <a href={site.linkedin}>LinkedIn <Arrow diagonal /></a>
-        <a href={`mailto:${site.email}`}>Email <Arrow diagonal /></a>
-        <a href="/feed.xml">RSS <Arrow diagonal /></a>
-      </nav>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} Andrés Duque</span><span>Built with Astro · Hosted on GitHub Pages</span></div>
-    </footer>
+    </div>
   </body>
 </html>

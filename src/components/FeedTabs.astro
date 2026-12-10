@@ -1,0 +1,10 @@
+---
+const links = [
+  { href: '/', label: 'Everything' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/blog/', label: 'Writing' },
+];
+---
+<nav class="feed-tabs" aria-label="Browse timeline">
+  {links.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+</nav>

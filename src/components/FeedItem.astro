@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../public/images/pic2.jpeg';
+import { formatDate } from '../lib/posts';
+import Icon from './Icon.astro';
+interface Props {
+  kind: string;
+  date?: Date;
+  pinned?: boolean;
+  lang?: 'en' | 'fr';
+}
+const { kind, date, pinned = false, lang = 'en' } = Astro.props;
+---
+<li class:list={['timeline-item', { 'is-pinned': pinned }]}>
+  <div class="timeline-rail">
+    <a href="/about/" aria-label="About Andrés Duque"><Image src={portrait} alt="" width={44} height={44} widths={[44, 88]} sizes="44px" loading="lazy" /></a>
+  </div>
+  <article class="feed-card">
+    <header class="feed-card-header" lang="en">
+      <div class="feed-author"><a href="/about/">Andrés Duque</a><span>@AndresDuque</span></div>
+      <div class="feed-meta">{pinned && <Icon name="pin" size={13} />}<span>{pinned ? 'Pinned project' : kind}</span>{date && <><span aria-hidden="true">·</span><time datetime={date.toISOString()}>{formatDate(date)}</time></>}</div>
+    </header>
+    <div class="feed-card-content" lang={lang}><slot /></div>
+    {Astro.slots.has('actions') && <footer class="feed-actions"><slot name="actions" /></footer>}
+  </article>
+</li>
