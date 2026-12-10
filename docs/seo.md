@@ -2,6 +2,15 @@
 
 ## After merging
 
+The site now includes Google's HTML-file verification at
+`https://andresduque.github.io/googledc3577a37f58bd8f.html`.
+For the property that supplied this file, select **HTML file** verification
+and click **Verify** once deployment finishes. Keep the file published after
+verification. No Actions variable is needed for this method; proceed to sitemap
+submission (step 4 below).
+
+For a different property using HTML-tag verification:
+
 1. In [Google Search Console](https://search.google.com/search-console), add a **URL-prefix** property for `https://andresduque.github.io/`.
 2. Choose HTML tag verification. Copy only the `content` value into a GitHub repository Actions variable named `PUBLIC_GOOGLE_SITE_VERIFICATION` (Settings → Secrets and variables → Actions → Variables).
 3. Run the Deploy to GitHub Pages workflow on `main`. Confirm the verification meta tag is in the live page source, then click Verify in Search Console. Keep the variable after verification.
